@@ -1,8 +1,8 @@
-<svg height="128" width="128" xmlns="http://w3.org">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg height="128" width="128" version="1.1" xmlns="http://w3.org">
   <rect x="0" y="0" width="128" height="128" rx="24" fill="#2e5a27"/>
   <circle cx="64" cy="68" r="34" fill="#f4a261"/>
   <polygon points="94,62 114,68 94,74" fill="#e76f51"/>
   <circle cx="76" cy="58" r="5" fill="#1d1d1d"/>
   <path d="M52,34 Q64,16 76,34" fill="#d62828"/>
 </svg>
-
