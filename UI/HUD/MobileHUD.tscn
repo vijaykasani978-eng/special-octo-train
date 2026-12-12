@@ -1,1 +1,128 @@
+[gd_scene load_steps=2 format=3 uid="uid://hud001"]
+
+[ext_resource type="Script" path="res://UI/HUD/MobileHUD.gd" id="1_hud"]
+
+[node name="MobileHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="Panel" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 760.0
+offset_bottom = 68.0
+
+[node name="StatsLabel" type="Label" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+text = "₹5000  |  Feed: 5  |  Eggs: 0  |  Time: 06:00"
+vertical_alignment = 1
+
+[node name="NotifyLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 78.0
+offset_right = 760.0
+offset_bottom = 112.0
+text = "Welcome to Poultry Farm Simulator 2.0! Tap a chicken to inspect."
+
+[node name="ProfilePanel" type="Panel" parent="."]
+offset_left = 16.0
+offset_top = 120.0
+offset_right = 380.0
+offset_bottom = 320.0
+
+[node name="ProfileText" type="Label" parent="ProfilePanel"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 368.0
+offset_bottom = 135.0
+text = "Chicken Info"
+
+[node name="FeedBtn" type="Button" parent="ProfilePanel"]
+offset_left = 12.0
+offset_top = 145.0
+offset_right = 175.0
+offset_bottom = 190.0
+text = "Feed Chicken"
+
+[node name="EggBtn" type="Button" parent="ProfilePanel"]
+offset_left = 188.0
+offset_top = 145.0
+offset_right = 368.0
+offset_bottom = 190.0
+text = "Collect Egg"
+
+[node name="ActionButtons" type="HBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 68.0
+
+[node name="BuyFeedBtn" type="Button" parent="ActionButtons"]
+layout_mode = 2
+text = "Buy Feed (₹250)"
+
+[node name="SellEggsBtn" type="Button" parent="ActionButtons"]
+layout_mode = 2
+text = "Sell Eggs"
+
+[node name="SaveBtn" type="Button" parent="ActionButtons"]
+layout_mode = 2
+text = "Save"
+
+[node name="DPad" type="Control" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -210.0
+offset_right = 210.0
+offset_bottom = -30.0
+
+[node name="UpBtn" type="Button" parent="DPad"]
+offset_left = 60.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 55.0
+text = "W"
+
+[node name="DownBtn" type="Button" parent="DPad"]
+offset_left = 60.0
+offset_top = 120.0
+offset_right = 120.0
+offset_bottom = 175.0
+text = "S"
+
+[node name="LeftBtn" type="Button" parent="DPad"]
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 55.0
+offset_bottom = 115.0
+text = "A"
+
+[node name="RightBtn" type="Button" parent="DPad"]
+offset_left = 125.0
+offset_top = 60.0
+offset_right = 180.0
+offset_bottom = 115.0
+text = "D"
+
+[connection signal="pressed" from="ProfilePanel/FeedBtn" to="." method="_on_feed_pressed"]
+[connection signal="pressed" from="ProfilePanel/EggBtn" to="." method="_on_egg_pressed"]
+[connection signal="pressed" from="ActionButtons/BuyFeedBtn" to="." method="_on_buy_feed_pressed"]
+[connection signal="pressed" from="ActionButtons/SellEggsBtn" to="." method="_on_sell_eggs_pressed"]
+[connection signal="pressed" from="ActionButtons/SaveBtn" to="." method="_on_save_pressed"]
+[connection signal="button_down" from="DPad/UpBtn" to="." method="_on_up_down"]
+[connection signal="button_up" from="DPad/UpBtn" to="." method="_on_dir_up"]
+[connection signal="button_down" from="DPad/DownBtn" to="." method="_on_down_down"]
+[connection signal="button_up" from="DPad/DownBtn" to="." method="_on_dir_up"]
+[connection signal="button_down" from="DPad/LeftBtn" to="." method="_on_left_down"]
+[connection signal="button_up" from="DPad/LeftBtn" to="." method="_on_dir_up"]
+[connection signal="button_down" from="DPad/RightBtn" to="." method="_on_right_down"]
+[connection signal="button_up" from="DPad/RightBtn" to="." method="_on_dir_up"]
 
