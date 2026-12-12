@@ -16,8 +16,8 @@ jobs:
 
       - name: Setup Android Debug Keystore
         run: |
-          mkdir -p ~/.android
-          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          mkdir -p /root/.android
+          keytool -genkey -v -keystore /root/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Import Godot Resources
         run: godot --headless --import
@@ -25,11 +25,11 @@ jobs:
       - name: Build Android APK
         run: |
           mkdir -p build
-          godot --headless --export-debug "Android" build/PoultryFarmSimulator2.apk
+          godot --headless --verbose --export-debug "Android" build/PoultryFarmSimulator2.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: PoultryFarmSimulator-2.0-Alpha1-APK
           path: build/PoultryFarmSimulator2.apk
-
+          
