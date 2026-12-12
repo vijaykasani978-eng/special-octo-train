@@ -14,10 +14,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Android Debug Keystore
+      - name: Setup Templates, Keystore & SDK Paths
         run: |
-          mkdir -p /root/.android
+          mkdir -p /github/home/.local/share/godot
+          cp -r /root/.local/share/godot/export_templates /github/home/.local/share/godot/
+          mkdir -p /github/home/.config/godot
+          cp -r /root/.config/godot/* /github/home/.config/godot/ || true
+          mkdir -p /root/.android /github/home/.android
           keytool -genkey -v -keystore /root/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cp /root/.android/debug.keystore /github/home/.android/debug.keystore
 
       - name: Import Godot Resources
         run: godot --headless --import
