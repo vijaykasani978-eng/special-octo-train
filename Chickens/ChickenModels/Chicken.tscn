@@ -1,1 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://chicken001"]
+
+[ext_resource type="Script" path="res://Chickens/ChickenAI/Chicken.gd" id="1_chk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.25
+height = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_Body"]
+radius = 0.24
+height = 0.42
+
+[sub_resource type="SphereMesh" id="SphereMesh_Head"]
+radius = 0.11
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Mat_Beak"]
+albedo_color = Color(0.95, 0.68, 0.12, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_Beak"]
+material = SubResource("Mat_Beak")
+size = Vector3(0.06, 0.08, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Comb"]
+albedo_color = Color(0.85, 0.12, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Comb"]
+material = SubResource("Mat_Comb")
+size = Vector3(0.03, 0.08, 0.12)
+
+[node name="Chicken" type="CharacterBody3D"]
+script = ExtResource("1_chk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.85, 0, 0, 0, 1.25, 0, 0.28, 0)
+mesh = SubResource("SphereMesh_Body")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.2)
+mesh = SubResource("SphereMesh_Head")
+
+[node name="BeakMesh" type="MeshInstance3D" parent="HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.01, -0.13)
+mesh = SubResource("PrismMesh_Beak")
+
+[node name="CombMesh" type="MeshInstance3D" parent="HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_Comb")
 
